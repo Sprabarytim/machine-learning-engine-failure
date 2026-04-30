@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        .result-box {
+            margin-top: 50px;
+            padding: 30px;
+            border-radius: 10px;
+            background-color: #f8f9fa;
+            text-align: center;
+        }
+        .result-box h3, .result-box h4, .result-box h5 {
+            margin-bottom: 15px;
+        }
+        .chart-container {
+            margin-top: 30px;
+        }
+        .chart-container img {
+            width: 100%;
+            max-width: 600px;
+            margin: auto;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1 class="mt-4 mb-4 text-center">Predictive Maintenance Result</h1>
+
+    <!-- Status Box -->
+    <div class="result-box">
+        <h3>Status: {{ status }}</h3>
+        <h4>Failure Probability: {{ probability }}%</h4>
+        <h4>Remaining Useful Life: {{ rul }} hours</h4>
+        <h5>Recommendation: {{ message }}</h5>
+        <a href="/" class="btn btn-secondary mt-3">Predict Another</a>
+    </div>
+
+    <!-- Risk Meter Chart -->
+    <div class="chart-container text-center">
+        <h4 class="mt-4">Risk Meter</h4>
+        <img src="{{ url_for('static', filename='charts/meter.png') }}?v={{ timestamp }}" alt="Risk Meter">
+    </div>
+</div>
+</body>
+</html>
